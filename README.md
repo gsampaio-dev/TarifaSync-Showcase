@@ -9,6 +9,8 @@ os arquivos.
 
 O projeto está atualmente na fase final de preparação da versão 1.0.
 
+![Visão geral do TarifaSync](assets/tarifasync-overview.png)
+
 ## O problema
 
 Empresas que possuem várias unidades consumidoras podem precisar repetir diversas
