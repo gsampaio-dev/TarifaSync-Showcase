@@ -1,0 +1,22 @@
+# Build and IDE artifacts
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local configuration and secrets
+.env
+.env.*
+*.secret
+*.key
+*.pem
+
+# Runtime data and diagnostics
+BrowserProfile/
+Diagnostics/
+settings*.json
+installations*.json
+*.log
+*.patch
