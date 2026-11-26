@@ -1,240 +1,94 @@
+<p align="center"><img src="assets/showcase/banner.svg" alt="TarifaSync — automação empresarial" width="100%"></p>
+
 # TarifaSync
 
-**Monitoramento e organização de contas de energia para múltiplas unidades consumidoras.**
+Aplicação desktop Windows que centraliza a consulta, verificação e organização de faturas de energia de múltiplas unidades consumidoras. Desenvolvida para reduzir a repetição de tarefas no portal da concessionária e preservar a associação correta entre unidade e documento.
 
-TarifaSync é um aplicativo desktop para Windows desenvolvido para reduzir uma
-rotina manual e repetitiva: acessar o portal da concessionária, localizar
-unidades consumidoras, verificar contas disponíveis, baixar faturas e organizar
-os arquivos.
+| Versão auditada | Testes automatizados | Build Release | Distribuição |
+| --- | --- | --- | --- |
+| **1.0.5** | **517/517 aprovados** | **0 erros · 0 avisos** | Instalador e pacote verificados localmente |
 
-O projeto está atualmente na fase final de preparação da versão 1.0.
+Validação local de 26/11/2026, na tag `v1.0.5`. A disponibilidade pública e a distribuição efetiva não foram verificadas.
 
-![Visão geral do TarifaSync](assets/tarifasync-overview.png)
+## Demonstração
 
-## O problema
+![Visão geral do TarifaSync](assets/showcase/screenshots/05-resultados-simulados.png)
 
-Empresas que possuem várias unidades consumidoras podem precisar repetir diversas
-vezes tarefas como:
+*Interface WPF real em compilação isolada de demonstração, com quatro unidades fictícias e estados operacionais simulados. Sem conexão com o portal.*
 
-- acessar o portal;
-- alternar entre unidades;
-- verificar contas disponíveis;
-- conferir referência e vencimento;
-- baixar arquivos;
-- organizar PDFs;
-- evitar downloads duplicados.
+<details><summary>Ver demonstração visual (17,5 segundos)</summary>
 
-O TarifaSync centraliza esse processo em uma única interface.
+![Sequência de capturas da interface](assets/showcase/demo/tarifasync-demonstracao-offline.gif)
 
-## O que já funciona
+Sequência editorial das capturas; não representa uma execução autenticada nem mede a duração das operações.
 
-| Recurso | Status |
-| --- | --- |
-| Identificação das unidades | Concluído |
-| Sincronização com o portal | Concluído |
-| Verificação das contas | Concluído |
-| Identificação de contas disponíveis | Concluído |
-| Identificação de ciclos anteriores e posteriores | Concluído |
-| Tratamento de contas indisponíveis | Concluído |
-| Download individual | Concluído |
-| Download de várias faturas | Concluído |
-| Prevenção de downloads duplicados | Concluído |
-| Organização automática dos PDFs | Concluído |
-| Cancelamento de operações | Concluído |
-| Reaproveitamento da sessão autenticada | Concluído |
+</details>
 
-## Como funciona
+## Problema e solução
 
-O fluxo principal é simples:
+A consulta de contas de múltiplas unidades exige alternar contextos, conferir vencimentos, baixar documentos e organizar os arquivos. O TarifaSync concentra essas operações em uma interface e mantém o login, CAPTCHA e 2FA sob controle do operador.
 
-```text
-Login manual no portal
-        ↓
-Sincronização das unidades
-        ↓
-Verificação das contas
-        ↓
-Classificação dos resultados
-        ↓
-Download das faturas
-        ↓
-Organização automática dos arquivos
+## Funcionalidades implementadas
+
+- Sincronização e armazenamento local do catálogo de unidades consumidoras.
+- Classificação da conta disponível em relação ao ciclo selecionado.
+- Download individual e em lote sequencial, com resultado por unidade.
+- Validação de contexto e identidade antes de associar documentos.
+- Prevenção de sobrescrita e organização por ano e mês de vencimento.
+- Cancelamento, tratamento de indisponibilidade e falhas técnicas.
+- Perfil de navegador isolado, diagnóstico local e sanitização de registros.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    U[Operador] --> W[WPF / apresentação]
+    W --> C[Core / regras de domínio]
+    W --> I[Infrastructure / integração]
+    I --> C
+    I --> B[Chrome / perfil isolado]
+    B --> P[Portal da concessionária]
+    I --> F[Armazenamento local / PDFs]
 ```
 
-O login permanece sob controle do usuário. Depois da autenticação, o TarifaSync
-executa as operações necessárias para consultar e organizar as contas das
-unidades monitoradas.
-
-## Interface
-
-A interface principal apresenta de forma centralizada:
-
-- unidades monitoradas;
-- referência;
-- vencimento;
-- situação da conta;
-- resultado do download;
-- progresso das operações;
-- detalhes da unidade selecionada.
-
-## Roadmap
-
-### Etapas concluídas
-
-| Etapa | Entrega |
+| Camada | Responsabilidade |
 | --- | --- |
-| 0 | Definição do produto e arquitetura |
-| 1 | Ambiente de navegação isolado |
-| 2 | Estudo e integração com o portal |
-| 3 | Login, sessão e navegação |
-| 4 | Sincronização das unidades |
-| 5 | Verificação das contas |
-| 6 | Download individual |
-| 7 | Downloads de múltiplas unidades e prevenção de duplicatas |
-| 8 | Interface e consolidação da experiência |
-| 9 | Performance, estabilidade e validação completa |
+| Core | Catálogo, ciclo, elegibilidade, destino e validação básica do arquivo |
+| Infrastructure | Selenium, HTTP na origem autenticada, persistência e diagnóstico |
+| UI | WPF/XAML, operações assíncronas, progresso e cancelamento |
+| Qualidade e entrega | MSTest, PowerShell e Inno Setup |
 
-**Status atual: Etapa 9 concluída.**
+A integração combina navegador e HTTP na sessão autenticada, com revalidação de identidade e tratamento de falhas. A validação básica da assinatura do PDF não equivale à certificação de sua autenticidade ou conteúdo integral.
 
-### Próximas etapas
+## Evidências e validação
 
-| Etapa | Objetivo |
-| --- | --- |
-| 10 | Segurança, privacidade e robustez |
-| 11 | Empacotamento, versionamento e instalador |
-| 12 | QA final e Release 1.0 |
+Na auditoria local de 26/11/2026, a tag passou em 517 de 517 testes. Uma cópia com um teste adicional fora da tag passou em 518 de 518; essa contagem não é atribuída à versão congelada. O instalador, executável e pacote de entrega foram verificados localmente.
 
-## Validação
+Um ensaio offline exercitou o catálogo, a classificação de ciclo, a gravação de um arquivo de teste, a detecção de duplicata e o cancelamento antes da gravação. [Resultado do ensaio](assets/showcase/demo/ensaio-local.txt).
 
-O fluxo principal já foi testado em cenários reais envolvendo:
+A integração autenticada e os tempos do portal pertencem ao QA histórico, não reexecutado nesta auditoria:
 
-- início com sessão autenticada;
-- início completamente deslogado;
-- login manual;
-- sincronização das unidades;
-- verificação das contas;
-- download individual;
-- download em lote;
-- contas indisponíveis;
-- arquivos já existentes;
-- cancelamento;
-- repetição completa do fluxo.
-
-### Testes automatizados
-
-355 / 355 testes aprovados
-
-Build Release:
-
-- 0 erros
-- 0 avisos
-
-## Desempenho observado
-
-| Operação | Tempo observado |
+| Operação histórica | Tempo observado |
 | --- | ---: |
-| Fluxo completo | 2min26s – 2min40s |
+| Fluxo completo | 2min26s–2min40s |
 | Verificação de 7 unidades | ~60–70s |
-| Download das 7 unidades | ~61s |
+| Download de 7 unidades | ~61s |
 | Download individual | ~9s |
 
-Os tempos podem variar conforme a conexão com a internet e o tempo de resposta
-do portal.
-
-## Organização dos arquivos
-
-Os PDFs são organizados automaticamente usando o padrão:
-
-```text
-DD.MM.AAAA - UC - APELIDO.pdf
-```
-
-Exemplo fictício:
-
-```text
-14.09.2026 - 000000000 - UNIDADE PRINCIPAL.pdf
-```
-
-Quando o arquivo já existe, o TarifaSync reconhece sua existência e evita criar
-uma cópia duplicada.
+Esses valores não constituem benchmark reproduzível nem garantia de desempenho.
 
 ## Tecnologias
 
-O projeto utiliza principalmente:
+C# · .NET Framework 4.8 · WPF/XAML · Selenium WebDriver · HTTP · JSON · MSTest · PowerShell · Inno Setup
 
-- C#;
-- .NET Framework 4.8;
-- WPF;
-- Selenium WebDriver;
-- integração HTTP dentro da sessão autenticada;
-- testes automatizados.
+## Estado atual e limites
 
-A arquitetura separa interface, regras de negócio e infraestrutura para permitir
-a evolução gradual do produto.
+A versão 1.0.5 está tagueada e empacotada. As fundações, integrações, interface, robustez e empacotamento possuem implementação constatada. QA autenticado e instalação têm evidências históricas; publicação pública não verificada. Agendamento, monitoramento automático e segregação multiempresa estão fora da V1. O aplicativo classifica a conta apresentada pelo portal, sem prometer busca arbitrária de faturas históricas.
 
-## Arquitetura em alto nível
-
-O navegador é utilizado onde a interação com o portal é necessária. Depois
-disso, o TarifaSync utiliza um fluxo mais direto para consulta, validação e
-download das informações.
-
-```text
-Usuário
-   ↓
-TarifaSync
-   ↓
-Sessão autenticada
-   ↓
-Seleção da unidade
-   ↓
-Consulta
-   ↓
-Validação
-   ↓
-Download e organização
-```
-
-Uma regra importante do projeto é nunca associar uma conta ou arquivo a uma
-unidade sem validar sua identidade.
-
-## Privacidade
-
-O TarifaSync foi projetado como aplicativo local.
-
-- configurações permanecem no computador;
-- login é realizado manualmente;
-- senha do portal não é armazenada pelo aplicativo;
-- o navegador utilizado possui perfil separado;
-- diagnósticos e dados locais estão sendo revisados antes da versão 1.0.
-
-## Limitação atual
-
-A versão atual foi desenvolvida inicialmente para um único contexto empresarial
-por instalação. Suporte nativo a múltiplos clientes ou empresas está sendo
-considerado para uma versão futura e não faz parte da V1.0.
-
-## Estado atual
-
-- Versão: V1 em desenvolvimento
-- Etapa concluída: 9
-- Próxima etapa: segurança, privacidade e robustez
-- Release 1.0: em preparação
+[Detalhes da demonstração](docs/showcase/DEMONSTRACAO.md) · [Validação e métricas](docs/showcase/VALIDACAO.md)
 
 ## Sobre este repositório
 
-Este é o repositório público de apresentação do TarifaSync. O código-fonte
-principal, integrações internas, dados reais, credenciais e arquivos de
-diagnóstico permanecem privados.
+Showcase público de um projeto independente. Código-fonte, credenciais, dados reais e artefatos internos de distribuição permanecem privados. Não há afiliação institucional com a CPFL.
 
-Este espaço existe exclusivamente para apresentar:
-
-- o produto;
-- funcionalidades;
-- evolução;
-- arquitetura em alto nível;
-- resultados de testes;
-- roadmap.
-
-TarifaSync é um aplicativo independente para monitoramento e organização de
-faturas de energia. A integração com o portal da CPFL representa o suporte à
-concessionária, não uma afiliação institucional.
+Desenvolvido por [Guilherme Sampaio](https://github.com/gsampaio-dev).

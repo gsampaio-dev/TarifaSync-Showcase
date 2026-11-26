@@ -1,0 +1,7 @@
+TarifaSync 1.0.5 | Ensaio offline com fixtures sintéticas
+catalogCount=4
+cycleClassification=Current
+pdfPromotion=Promoted
+secondRequest=AlreadyExists
+cancelledDestinationExists=False
+relativeDestination=2026\11 - Novembro\15.11.2026 - 000000001 - UNIDADE DEMO A.pdf
