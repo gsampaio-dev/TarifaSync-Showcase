@@ -2,13 +2,13 @@
 
 # TarifaSync
 
-Aplicação desktop Windows que centraliza a consulta, verificação e organização de faturas de energia de múltiplas unidades consumidoras. Desenvolvida para reduzir a repetição de tarefas no portal da concessionária e preservar a associação correta entre unidade e documento.
+Desenvolvi esta aplicação desktop Windows para centralizar a consulta, a verificação e a organização de faturas de energia de múltiplas unidades consumidoras. Meu objetivo é reduzir tarefas repetitivas e preservar a associação correta entre unidade e documento.
 
 | Versão auditada | Testes automatizados | Build Release | Distribuição |
 | --- | --- | --- | --- |
 | **1.0.5** | **517/517 aprovados** | **0 erros · 0 avisos** | Instalador e pacote verificados localmente |
 
-Validação local de 26/11/2026, na tag `v1.0.5`. A disponibilidade pública e a distribuição efetiva não foram verificadas.
+Validação local de 26/11/2026, na tag `v1.0.5`. Ainda não confirmei a disponibilidade pública nem a distribuição efetiva do pacote.
 
 ## Demonstração
 
@@ -62,7 +62,7 @@ A integração combina navegador e HTTP na sessão autenticada, com revalidaçã
 
 ## Evidências e validação
 
-Na auditoria local de 26/11/2026, a tag passou em 517 de 517 testes. Uma cópia com um teste adicional fora da tag passou em 518 de 518; essa contagem não é atribuída à versão congelada. O instalador, executável e pacote de entrega foram verificados localmente.
+Na auditoria local de 26/11/2026, a tag passou em 517 de 517 testes. Uma cópia com um teste adicional fora da tag passou em 518 de 518; essa contagem não é atribuída à versão congelada. A validação local também incluiu o instalador, o executável e o pacote de entrega.
 
 Um ensaio offline exercitou o catálogo, a classificação de ciclo, a gravação de um arquivo de teste, a detecção de duplicata e o cancelamento antes da gravação. [Resultado do ensaio](assets/showcase/demo/ensaio-local.txt).
 
@@ -75,7 +75,7 @@ A integração autenticada e os tempos do portal pertencem ao QA histórico, nã
 | Download de 7 unidades | ~61s |
 | Download individual | ~9s |
 
-Esses valores não constituem benchmark reproduzível nem garantia de desempenho.
+Registro esses tempos como resultados históricos; ainda não os reproduzi em um benchmark controlado.
 
 ## Tecnologias
 
@@ -83,12 +83,12 @@ C# · .NET Framework 4.8 · WPF/XAML · Selenium WebDriver · HTTP · JSON · MS
 
 ## Estado atual e limites
 
-A versão 1.0.5 está tagueada e empacotada. As fundações, integrações, interface, robustez e empacotamento possuem implementação constatada. QA autenticado e instalação têm evidências históricas; publicação pública não verificada. Agendamento, monitoramento automático e segregação multiempresa estão fora da V1. O aplicativo classifica a conta apresentada pelo portal, sem prometer busca arbitrária de faturas históricas.
+A versão 1.0.5 está tagueada e empacotada. Implementei as fundações, integrações, interface, tratamento de falhas e empacotamento. Tenho evidências históricas de testes autenticados e instalação; ainda não confirmei a publicação do instalador. Agendamento, monitoramento automático e segregação multiempresa estão fora da V1. O aplicativo classifica a conta apresentada pelo portal, sem prometer busca arbitrária de faturas históricas.
 
 [Detalhes da demonstração](docs/showcase/DEMONSTRACAO.md) · [Validação e métricas](docs/showcase/VALIDACAO.md)
 
 ## Sobre este repositório
 
-Showcase público de um projeto independente. Código-fonte, credenciais, dados reais e artefatos internos de distribuição permanecem privados. Não há afiliação institucional com a CPFL.
+Aqui compartilho a documentação de um projeto independente. Mantenho o código-fonte, as credenciais, os dados reais e os artefatos internos de distribuição privados. Não tenho vínculo institucional com a CPFL.
 
 Desenvolvido por [Guilherme Sampaio](https://github.com/gsampaio-dev).
