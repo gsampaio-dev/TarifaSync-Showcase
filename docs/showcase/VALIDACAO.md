@@ -4,4 +4,4 @@ Tag 1.0.5: 517/517 testes, zero ignorados, zero erros e avisos de build Release.
 
 Ambiente: Windows 11 x64, destino .NET Framework 4.8, SDK .NET 10.0.401, MSTest 3.1.1, Selenium 4.48.0. Build pontual 26,93 s, testes 8 s; não são métricas de desempenho do produto. Dependências restauradas de cache, sem auditoria remota de advisories.
 
-Cobertura de cenários inclui ciclos, catálogo, identidade, cancelamento, sanitização, organização de arquivos, duplicatas, elegibilidade e transporte HTTP simulado. Não substitui QA autenticado ou certificação de instalação. Métricas do portal são históricas (documentadas em setembro de 2026), não repetidas nesta auditoria.
+Cobertura de cenários inclui ciclos, catálogo, identidade, cancelamento, sanitização, organização de arquivos, duplicatas, elegibilidade e transporte HTTP simulado. Ainda preciso repetir o QA autenticado e a validação de instalação. Os tempos do portal foram registrados em setembro de 2026 e não foram medidos novamente nesta auditoria.
